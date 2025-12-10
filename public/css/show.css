@@ -1,0 +1,507 @@
+:root {
+    --bg: #f6f1e9;
+    --ink: #222;
+    --muted: #777;
+    --primary: #111;
+    --ring: #0a84ff;
+    --radius: 14px;
+    --container-max: 1100px;
+}
+
+/* ================== Base ================== */
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    color: #0f172a;
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+.wrap {
+    max-width: var(--container-max);
+    margin: 28px auto;
+    padding: 0 18px;
+}
+.card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    padding: 18px;
+}
+
+/* ================== Layout ================== */
+.grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+/* ================== Main product image ================== */
+
+.main-image {
+    width: 100%;
+    max-width: 640px; /* keeps image from being too huge */
+    margin: 0 auto;
+    text-align: center;
+}
+
+#main-product-img,
+.product-main-img {
+    display: block;
+    width: 100%;
+    height: clamp(
+        320px,
+        45vw,
+        520px
+    ); /* fixed-ish height: consistent but responsive */
+    border-radius: 10px;
+    object-fit: cover; /* crop nicely instead of stretching */
+    background: #eee;
+    cursor: pointer;
+}
+
+.caption {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* ================== Thumbnails ================== */
+
+.thumbnails {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+.thumb-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.12s, box-shadow 0.12s;
+}
+.thumb-img.active {
+    border-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+}
+
+/* ================== Right column (info) ================== */
+
+h1 {
+    font-family: ui-serif, Georgia, serif;
+    font-size: 2rem;
+    margin: 0 0 6px;
+}
+.muted {
+    color: #6b7280;
+    margin-bottom: 6px;
+}
+.price {
+    font-size: 1.6rem;
+    margin: 8px 0 12px;
+}
+
+/* rows / labels */
+.row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+}
+.label {
+    font-size: 0.95rem;
+    margin-right: 6px;
+    min-width: 72px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* ================== Swatches ================== */
+
+.swatches {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+.swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    transition: box-shadow 0.12s, border-color 0.12s;
+    position: relative;
+}
+.swatch input {
+    display: none;
+}
+.swatch .dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    display: block;
+}
+.swatch.selected {
+    border-color: #2d9cdb;
+    box-shadow: 0 6px 20px rgba(45, 156, 219, 0.06);
+    background: linear-gradient(180deg, rgba(45, 156, 219, 0.03), #fff);
+}
+
+/* ================== Qty & actions ================== */
+
+.qty {
+    width: 90px;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font: inherit;
+}
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+.btn {
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 0;
+    font-weight: 600;
+}
+.btn-primary {
+    background: #111;
+    color: #fff;
+    border: none;
+}
+.btn-ghost {
+    background: transparent;
+    border: 1px solid #e6e9ee;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ================== Details / policy ================== */
+
+details {
+    border-top: 1px solid #eee;
+    padding: 14px 0;
+    margin-top: 18px;
+}
+summary {
+    list-style: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+summary::-webkit-details-marker {
+    display: none;
+}
+summary:after {
+    content: "+";
+    float: right;
+    color: #999;
+}
+details[open] summary:after {
+    content: "–";
+}
+.policy {
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.45;
+    margin-top: 10px;
+}
+
+/* back link */
+.back {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--muted);
+}
+
+/* ================== Description card ================== */
+
+.info-card {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.03);
+
+    /* scroll behaviour */
+    display: flex;
+    flex-direction: column;
+    max-height: 360px;
+    overflow: hidden;
+}
+.info-card h3 {
+    margin: 0 0 8px 0;
+}
+.info-card hr {
+    margin: 12px 0 14px 0;
+    border-color: #f1f5f9;
+}
+.product-desc {
+    color: #374151;
+    line-height: 1.6;
+    white-space: pre-wrap;
+
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 8px;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ================== Reviews list & photos ================== */
+
+.reviews-list {
+    max-height: 270px;
+    overflow-y: auto;
+    padding-right: 6px;
+    -webkit-overflow-scrolling: touch;
+}
+.reviews-list::-webkit-scrollbar {
+    width: 10px;
+}
+.reviews-list::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.06);
+    border-radius: 8px;
+}
+
+/* review photos */
+.review-photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+.review-photo-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    object-fit: cover;
+    background: #f9fafb;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.review-photo-thumb:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* ================== Lightbox ================== */
+
+.review-image-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+.review-image-lightbox.hidden {
+    display: none;
+}
+.review-image-lightbox-inner {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+}
+.review-image-lightbox-img {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 12px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    background: #fff;
+    display: block;
+}
+.review-image-lightbox-close {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+}
+
+/* ================== Align description & reviews (desktop) ================== */
+
+.wrap .card .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: flex-start;
+}
+.wrap .card .grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 100%;
+}
+/* left side: description card at bottom */
+.wrap .card .grid > div:first-child > .info-card {
+    margin-top: auto;
+}
+/* right side: reviews card at bottom */
+.wrap .card .grid > div:last-child > .card {
+    margin-top: auto;
+}
+
+/* ================== Responsive tweaks ================== */
+
+/* tablets / medium screens */
+@media (max-width: 980px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .thumbnails {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+    }
+    .thumb-img {
+        flex: 0 0 auto;
+        width: 64px;
+        height: 64px;
+    }
+    .caption {
+        text-align: left;
+    }
+    .label {
+        min-width: 56px;
+    }
+}
+
+/* tweak main image height on tablets/phones */
+@media (max-width: 900px) {
+    #main-product-img,
+    .product-main-img {
+        height: clamp(260px, 60vw, 420px);
+    }
+
+    .wrap .card .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .wrap .card .grid > div {
+        min-height: auto;
+    }
+    .wrap .card .grid > div:first-child > .info-card,
+    .wrap .card .grid > div:last-child > .card {
+        margin-top: 18px;
+    }
+}
+
+/* mobile */
+@media (max-width: 520px) {
+    .wrap {
+        padding: 0 12px;
+    }
+    h1 {
+        font-size: 1.3rem;
+    }
+    .price {
+        font-size: 1.2rem;
+    }
+    .thumb-img {
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+    }
+    .qty {
+        width: 80px;
+    }
+    .actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .btn {
+        width: 100%;
+    }
+    details {
+        padding-top: 12px;
+    }
+
+    #main-product-img,
+    .product-main-img {
+        height: clamp(220px, 75vw, 360px);
+    }
+
+    .reviews-list {
+        max-height: 220px;
+    }
+}
+
+/* very small phones */
+@media (max-width: 360px) {
+    .thumb-img {
+        width: 44px;
+        height: 44px;
+    }
+    .qty {
+        width: 70px;
+    }
+}
+
+/* description card: disable inner scroll on smaller screens */
+@media (max-width: 768px) {
+    .info-card {
+        max-height: 60vh;
+        overflow: visible;
+    }
+    .info-card .product-desc {
+        overflow-y: auto;
+        padding-right: 6px;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* small phones: tighten padding */
+@media (max-width: 480px) {
+    .wrap {
+        padding: 0 12px;
+    }
+    .wrap .card {
+        padding: 14px;
+    }
+}
+
+/* tiny adjustment for swatches on smaller screens */
+@media (max-width: 720px) {
+    .swatches {
+        gap: 8px;
+    }
+}
